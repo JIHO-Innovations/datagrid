@@ -36,7 +36,7 @@ export class ItemDetailPlugin implements DatagridPlugin {
 			});
 
 		datagrid.ajax.addEventListener("success", ({detail: {payload}}) => {
-			if (payload._datagrid_redraw_item_id && payload._datagrid_redraw_item_class) {
+			if (payload._datagrid_redraw_item_id && payload._datagrid_redraw_item_class !== undefined) {
 				datagrid.el.querySelector<HTMLTableRowElement>(
 					`tr[data-id='${payload._datagrid_redraw_item_id}']`
 				)?.setAttribute("class", payload._datagrid_redraw_item_class)

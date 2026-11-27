@@ -394,9 +394,6 @@ class Datagrid extends Control
 				if ((string) $row->getValue($redrawKey) !== (string) $this->redrawItem[$redrawKey]) {
 					continue;
 				}
-
-				$this->getPresenterInstance()->payload->_datagrid_redrawItem_class = $row->getControlClass();
-				$this->getPresenterInstance()->payload->_datagrid_redrawItem_id = $row->getId();
 			}
 
 			$rows[] = $row;
@@ -407,6 +404,12 @@ class Datagrid extends Control
 
 			if ($this->rowCallback !== null) {
 				($this->rowCallback)($item, $row->getControl());
+			}
+
+			// the snippet replaces only the content of the <tr>: the client sets its class (after the row callback)
+			if ($this->redrawItem !== []) {
+				$this->getPresenterInstance()->payload->_datagrid_redraw_item_class = $row->getControlClass();
+				$this->getPresenterInstance()->payload->_datagrid_redraw_item_id = $row->getId();
 			}
 		}
 
