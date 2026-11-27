@@ -9,6 +9,12 @@ export class CheckboxPlugin implements DatagridPlugin {
 			this.init(datagrid);
 		});
 
+		// the whole cell toggles its checkbox (bound once: init() runs again after each request)
+		datagrid.el.addEventListener("click", e => {
+			if (!(e.target instanceof HTMLElement) || !e.target.matches("td.col-checkbox, th.col-checkbox")) return;
+			e.target.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
+		});
+
 		return this.init(datagrid);
 	}
 

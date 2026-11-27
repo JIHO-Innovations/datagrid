@@ -68,10 +68,18 @@
 				{/block}
 			{/if}
 			<table class="{block table-class}table{/block}" n:snippet="table" n:block="data">
+				{* one col per column (col-<key>): widths for table-layout: fixed, which otherwise takes them from the first row *}
+				<colgroup>
+					<col n:if="$hasGroupActions" class="col-checkbox">
+					<col n:foreach="$columns as $key => $column" class="col-{$key}">
+					<col n:if="$actions || $control->isSortable() || $itemsDetail || $inlineEdit || $inlineAdd" class="col-action">
+				</colgroup>
 				<thead n:block="header">
 					<tr class="row-group-actions" n:if="$hasGroupActions || $exports || $toolbarButtons || $control->canHideColumns() || $inlineAdd" n:block="group-actions">
 						<th colspan="{$control->getColumnsCount()}" class="datagrid-th-form-inline">
+							<div class="datagrid-th-form-inline-content">
 							{if $hasGroupActions}
+								<div class="datagrid-group-actions">
 								{block group_actions}
 									<span class="datagrid-group-action-title">
 										{='contributte_datagrid.group_actions'|translate}:
@@ -91,6 +99,7 @@
 										<span class="datagrid-selected-rows-count"></span>
 									{/if}
 								{/block}
+								</div>
 							{/if}
 
 							<div class="datagrid-toolbar" n:if="$control->canHideColumns() || $inlineAdd || $exports || $toolbarButtons">
@@ -137,6 +146,7 @@
 										</ul>
 									</div>
 								</div>
+							</div>
 							</div>
 						</th>
 					</tr>

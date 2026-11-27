@@ -12,6 +12,9 @@ export const EditableValueAttribute = "data-datagrid-editable-value";
 
 export const EditableAttrsAttribute = "data-datagrid-editable-attrs";
 
+/** A click on these inside an editable cell does its own thing (follows the link, runs the button) without starting the edit. */
+export const EditableIgnoreSelector = "a[href], button, [data-datagrid-editable-ignore]";
+
 export class EditablePlugin implements DatagridPlugin {
 	private readonly boundCells = new WeakSet<HTMLElement>();
 
@@ -35,6 +38,10 @@ export class EditablePlugin implements DatagridPlugin {
 			cell.addEventListener("click", e => {
 
 				if (cell instanceof HTMLAnchorElement || cell.classList.contains("datagrid-inline-edit")) return;
+
+				// a link or button inside the cell (e.g. an action next to the value) does its own thing
+				const ignored = e.target instanceof Element ? e.target.closest(EditableIgnoreSelector) : null;
+				if (!cell.classList.contains("editing") && ignored && cell.contains(ignored)) return;
 
 				if (!cell.classList.contains("editing")) {
 					cell.classList.add("editing");
