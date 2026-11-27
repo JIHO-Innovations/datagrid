@@ -6,13 +6,11 @@
 {var $container = $input}
 
 {if $outer}
-	<div class="row">
-		{label $container['from'], class => 'col-sm-3 form-label' /}
-		<div class="col-sm-4">
+	<div class="datagrid-outer-filter">
+		{label $container['from'], class => 'datagrid-outer-filter-label' /}
+		<div class="datagrid-outer-filter-control datagrid-outer-filter-range">
 			{input $container['from']}
-		</div>
-		{label $container['to'], class => 'filter-range-delimiter col-sm-1 form-label' /}
-		<div class="col-sm-4">
+			<span class="datagrid-outer-filter-range-delimiter">–</span>
 			{input $container['to']}
 		</div>
 	</div>

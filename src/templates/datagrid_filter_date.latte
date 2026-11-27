@@ -5,10 +5,10 @@
  *}
 
 {if $outer}
-	<div class="row">
-		{label $input class => 'col-sm-3 form-label' /}
-		<div class="col-sm-9 d-flex">
-			<div class="input-group input-group-sm datagrid-input-group-full-width">
+	<div class="datagrid-outer-filter">
+		{label $input class => 'datagrid-outer-filter-label' /}
+		<div class="datagrid-outer-filter-control">
+			<div class="input-group input-group-sm">
 				{input $input}
 				<label n:name="$input" class="input-group-text">
 					<i class="{$iconPrefix}calendar"></i>
