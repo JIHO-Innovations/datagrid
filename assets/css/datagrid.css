@@ -74,7 +74,6 @@
 }
 
 [data-datagrid-name] .datagrid-toolbar {
-	margin-top: .35em;
 	float: right;
 	display: inline-block
 }
@@ -120,10 +119,16 @@
 	margin-bottom: 0.5em
 }
 
-/* Outer filters: a panel above the table, aligned with the cells (label beside the input) */
+/* Outer filters: a panel above the table, aligned with the cells (label above the input, as in the forms) */
 [data-datagrid-name] .datagrid-outer-filters {
 	padding: 0.75rem 1.25rem;
-	border-bottom: 1px solid var(--bs-border-color);
+	/* the table's border color (--default-border of the Dashtic theme) */
+	border-bottom: 1px solid var(--default-border, var(--bs-border-color));
+}
+
+/* the bottom margin of the last filter row would double the panel's bottom padding */
+[data-datagrid-name] .row-filters > .row {
+	margin-bottom: -0.5rem;
 }
 
 [data-datagrid-name] .datagrid-outer-filters-toolbar {
@@ -137,29 +142,14 @@
 	margin-bottom: 0.5rem;
 }
 
+[data-datagrid-name] .datagrid-row-outer-filters-group {
+	margin-bottom: 0.5rem;
+}
+
 [data-datagrid-name] .datagrid-outer-filters-reset {
 	display: flex;
-	align-items: center;
-}
-
-[data-datagrid-name] .datagrid-outer-filter {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-}
-
-[data-datagrid-name] .datagrid-outer-filter-label {
-	flex: 0 0 var(--datagrid-outer-filter-label-width, 6rem);
-	margin: 0;
-	font-size: 0.8125rem;
-	font-weight: 500;
-	line-height: 1.2;
-	color: var(--bs-secondary-color);
-}
-
-[data-datagrid-name] .datagrid-outer-filter-control {
-	flex: 1 1 auto;
-	min-width: 0;
+	align-items: flex-end;
+	margin-bottom: 0.5rem;
 }
 
 [data-datagrid-name] .datagrid-outer-filter-range {
@@ -175,18 +165,6 @@
 
 [data-datagrid-name] .datagrid-outer-filter-range > .datagrid-outer-filter-range-delimiter {
 	flex: 0 0 auto;
-}
-
-@media (max-width: 575.98px) {
-	[data-datagrid-name] .datagrid-outer-filter {
-		flex-direction: column;
-		align-items: stretch;
-		gap: 0.25rem;
-	}
-
-	[data-datagrid-name] .datagrid-outer-filter-label {
-		flex-basis: auto;
-	}
 }
 
 [data-datagrid-name] .datagrid-manual-submit {

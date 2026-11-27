@@ -35,7 +35,7 @@
 							</button>
 						</div>
 						<div class="{$filter_row_class}" id="datagrid-{$control->getFullName()}-row-filters">
-							<div class="row g-2">
+							<div class="row">
 								{var $filterColumnsClass = 'col-12 col-md-6 col-xl-' . (12 / $control->getOuterFilterColumnsCount())}
 								<div class="datagrid-row-outer-filters-group {$filterColumnsClass}" n:foreach="$filters as $f">
 									{**
